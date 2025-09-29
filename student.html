@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="font-sans bg-cover bg-center" style="background-image: url('student-bg.jpg');">
+
+  <!-- Overlay for readability -->
+  <div class="bg-black bg-opacity-40 min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="bg-blue-600 bg-opacity-80 text-white p-4 flex justify-between items-center shadow-md">
+      <h2 class="text-2xl font-bold">Student Dashboard</h2>
+      <a href="index.html" class="bg-white text-blue-600 px-4 py-2 rounded hover:bg-gray-200 transition">Logout</a>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="max-w-4xl mx-auto mt-8 p-6 bg-white bg-opacity-90 rounded-lg shadow-lg">
+
+      <h3 class="text-xl font-semibold mb-2 text-gray-800">Welcome Student 👩‍🎓</h3>
+      <p class="mb-2 text-gray-700">Your Progress: 60%</p>
+      <div class="w-full bg-gray-200 rounded-full h-4 mb-6">
+        <div class="bg-blue-600 h-4 rounded-full" style="width: 60%"></div>
+      </div>
+
+      <!-- Courses -->
+      <h3 class="text-xl font-semibold mb-2 text-gray-800">Available Courses</h3>
+      <ul class="mb-6 space-y-2 text-gray-700">
+        <li><a href="course.html" class="text-blue-600 hover:underline">Math Basics</a></li>
+        <li><a href="course.html" class="text-blue-600 hover:underline">Science Experiments</a></li>
+        <li><a href="course.html" class="text-blue-600 hover:underline">Digital Literacy</a></li>
+      </ul>
+
+      <!-- Achievements -->
+      <h3 class="text-xl font-semibold mb-2 text-gray-800">Achievements</h3>
+      <p class="mb-6 text-gray-700">🏅 Completed: "Intro to Computers"</p>
+
+      <!-- Quiz Button -->
+      <div class="text-center">
+        <a href="quiz.html" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition font-semibold">Start Quiz</a>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

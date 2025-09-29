@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Courses</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-r from-blue-500 to-sky-400 font-sans text-white flex flex-col items-center py-10">
+
+  <div class="bg-black/50 backdrop-blur-md p-8 rounded-2xl shadow-2xl max-w-lg w-full text-center">
+    <h1 class="text-3xl font-bold mb-6" id="dashboard-title">Your Courses</h1>
+
+    <div id="course-list" class="flex flex-col gap-4 text-left">
+      <!-- Courses will appear here dynamically -->
+    </div>
+  </div>
+
+  <script>
+    // Get class from URL parameter
+    const params = new URLSearchParams(window.location.search);
+    const studentClass = params.get('class') || '9';
+
+    // Define courses for classes 9–12 (example Punjab syllabus)
+    const courses = {
+      '9': ['Mathematics', 'Science', 'Social Science', 'English', 'Punjabi', 'Computer Science'],
+      '10': ['Mathematics', 'Science', 'Social Science', 'English', 'Punjabi', 'Computer Applications'],
+      '11': ['Mathematics', 'Physics', 'Chemistry', 'Biology', 'English', 'Computer Science'],
+      '12': ['Mathematics', 'Physics', 'Chemistry', 'Biology', 'English', 'Computer Applications']
+    };
+
+    // Update dashboard title
+    document.getElementById('dashboard-title').innerText = `Class ${studentClass} Courses`;
+
+    // Populate course list
+    const courseListDiv = document.getElementById('course-list');
+    if(courses[studentClass]){
+      courses[studentClass].forEach(course => {
+        const courseItem = document.createElement('div');
+        courseItem.className = 'bg-white/20 p-3 rounded hover:bg-white/30 transition cursor-pointer';
+        courseItem.innerText = course;
+        courseListDiv.appendChild(courseItem);
+      });
+    } else {
+      courseListDiv.innerHTML = '<p class="text-gray-200">No courses available for this class.</p>';
+    }
+  </script>
+</body>
+</html>
